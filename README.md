@@ -15,6 +15,7 @@ Open `index.html`, or host the folder on GitHub Pages, Netlify or similar.
 ## Pictures
 Everything in `images/` is AI-made and the footer says so. Replace each with your own photo under the
 same file name (`.webp`), then update the footer line in `index.html`.
+Pictures are cached for 7 days, so a new file name shows up sooner than a replaced file.
 
 ## Worth adding next
 - Your own photos and short videos.
