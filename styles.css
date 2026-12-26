@@ -124,3 +124,4 @@ dialog::backdrop{background:#081214cc}
 }
 @media(max-width:560px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:1}form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-height:520px){.story-pic{aspect-ratio:auto;height:44vh}}

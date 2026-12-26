@@ -25,3 +25,7 @@ same file name (`.webp`), then update the footer line in `index.html`.
 - Online advance payment (for example Razorpay or UPI).
 - Blog posts for search, such as "best winter treks from Rishikesh".
 - Gear rental, group and corporate packages, yoga plus trek combos.
+
+## When you change the design or code
+In `index.html`, raise the `?v=` number on `styles.css`, `data.js` and `script.js`, so returning
+visitors never see a new page with an old design.

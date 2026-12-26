@@ -1,0 +1,12 @@
+# Always check for a newer page, design and code, so visitors never get a mix of old and new.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresByType text/html "access"
+  ExpiresByType text/css "access"
+  ExpiresByType application/javascript "access"
+  ExpiresByType text/javascript "access"
+</IfModule>
