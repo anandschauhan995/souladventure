@@ -8,34 +8,69 @@ const BUSINESS = {
   registration: "" // Uttarakhand Tourism registration no.
 };
 
-// price: leave "" to show "Price on request". Verify days/altitude/season for your own routes.
+// price: e.g. "₹8,500 per person". Leave "" and no price is shown.
+// img: file in /images. Replace the file with your own photo (same name) at any time.
+// plan: a typical outline. Check every line against the way you run the trip.
 const TRIPS = [
-  {type:"trek", name:"Kedarkantha", days:"5–6 days", level:"Easy–Moderate", alt:"12,500 ft", season:"Dec – Apr", tags:["winter","spring"], price:"", text:"The classic winter summit: pine forests, snow camps and a sunrise from the top."},
-  {type:"trek", name:"Nag Tibba", days:"2 days", level:"Easy", alt:"10,000 ft", season:"Oct – May", tags:["winter","spring","autumn"], price:"", text:"A weekend summit for first-timers, with wide views of the Garhwal peaks."},
-  {type:"trek", name:"Chopta – Tungnath – Chandrashila", days:"3 days", level:"Easy–Moderate", alt:"13,000 ft", season:"Mar – Dec", tags:["winter","spring","autumn"], price:"", text:"Meadows, one of the highest Shiva temples and a big-view summit."},
-  {type:"trek", name:"Har Ki Dun", days:"7 days", level:"Moderate", alt:"11,500 ft", season:"Mar – Jun, Sep – Dec", tags:["spring","autumn","winter"], price:"", text:"A gentle valley walk through old mountain villages under Swargarohini."},
-  {type:"trek", name:"Kuari Pass", days:"6 days", level:"Moderate", alt:"12,750 ft", season:"Dec – Apr, Sep – Nov", tags:["winter","spring","autumn"], price:"", text:"Oak forests and a long panorama of Nanda Devi country."},
-  {type:"trek", name:"Valley of Flowers", days:"6 days", level:"Moderate", alt:"14,100 ft", season:"Jul – Sep", tags:["monsoon"], price:"", text:"Monsoon bloom in a protected national park, often paired with Hemkund Sahib."},
-  {type:"backpack", name:"Chopta & Deoria Tal Weekend", days:"2N / 3D", level:"Easy", season:"Year round*", price:"", text:"Overnight from Rishikesh, lake walk, meadow camp and Tungnath."},
-  {type:"backpack", name:"Tehri Lake & Kanatal Escape", days:"2N / 3D", level:"Easy", season:"Year round", price:"", text:"Ridge camping, forest trails and water sports on Tehri Lake."},
-  {type:"backpack", name:"Auli & Joshimath Circuit", days:"4N / 5D", level:"Easy", season:"Dec – Mar", price:"", text:"Snow slopes, ropeway views and mountain-town stays."}
+  {type:"trek", name:"Kedarkantha", img:"kedarkantha", days:"6 days", level:"Easy–Moderate", alt:"12,500 ft", season:"Dec – Apr", tags:["winter","spring"], price:"",
+    line:"Sleep in the snow. Stand on a summit by sunrise.",
+    text:"You walk under pines bent with snow, camp beside a frozen lake, and leave your tent in the dark on summit morning. Then the sky turns pink and the whole Garhwal range is in front of you.",
+    feel:["Frozen Juda ka Talab","Snow camps under the pines","Sunrise from the summit"],
+    plan:["Drive from Rishikesh to Sankri","Sankri to Juda ka Talab","Juda ka Talab to base camp","Summit at sunrise, descend to Hargaon","Hargaon to Sankri","Drive back to Rishikesh"]},
+  {type:"trek", name:"Valley of Flowers", img:"flowers", days:"6 days", level:"Moderate", alt:"14,100 ft", season:"Jul – Sep", tags:["monsoon"], price:"",
+    line:"A whole valley that blooms for one short season.",
+    text:"Mist lifts off the river and there is colour everywhere you look. This is a protected national park that shows its best face in the monsoon, when most other trails are resting.",
+    feel:["Meadows full of alpine flowers","Hemkund Sahib's high lake","Waterfalls along the trail"],
+    plan:["Drive from Rishikesh to Joshimath area","Drive to Pulna, trek to Ghangaria","Day in the Valley of Flowers","Hemkund Sahib and back to Ghangaria","Trek down, drive to Joshimath area","Drive back to Rishikesh"]},
+  {type:"trek", name:"Chopta – Chandrashila", img:"chopta", days:"3 days", level:"Easy–Moderate", alt:"13,000 ft", season:"Mar – Dec", tags:["winter","spring","autumn"], price:"",
+    line:"Meadows, temple bells and a summit in one weekend.",
+    text:"A stone path climbs through rhododendron and open meadow to Tungnath, one of the highest Shiva temples anywhere. Another push takes you to Chandrashila, with peaks on every side.",
+    feel:["Tungnath temple","Rhododendrons in spring","360° summit view"],
+    plan:["Drive from Rishikesh to Chopta","Tungnath and Chandrashila, back to Chopta","Slow morning, drive to Rishikesh"]},
+  {type:"trek", name:"Har Ki Dun", img:"harkidun", days:"7 days", level:"Moderate", alt:"11,500 ft", season:"Mar – Jun, Sep – Dec", tags:["spring","autumn","winter"], price:"",
+    line:"Old wooden villages and a valley made for slow walking.",
+    text:"Follow the river past carved timber homes, terraced fields and friendly faces. The valley opens wider each day until Swargarohini stands at the end of it.",
+    feel:["Centuries-old mountain villages","Riverside camps","Swargarohini at sunset"],
+    plan:["Drive from Rishikesh to Sankri","Drive to Taluka, trek along the river","Trek to upper valley camp","Explore Har Ki Dun","Return to the village camp","Trek out to Sankri","Drive back to Rishikesh"]},
+  {type:"trek", name:"Kuari Pass", img:"kuari", days:"6 days", level:"Moderate", alt:"12,750 ft", season:"Sep – Nov, Dec – Apr", tags:["winter","spring","autumn"], price:"",
+    line:"One long balcony facing the giants.",
+    text:"Oak forest gives way to open ridges, and from there the big mountains never leave your side. On a clear day you can pick out Nanda Devi from the trail.",
+    feel:["Nanda Devi views","Quiet oak forests","Wide meadow camps"],
+    plan:["Drive from Rishikesh to Joshimath area","Drive to trailhead, trek to forest camp","Trek to the high meadow camp","Kuari Pass and back to camp","Trek down to the road","Drive back to Rishikesh"]},
+  {type:"trek", name:"Nag Tibba", img:"nagtibba", days:"2 days", level:"Easy", alt:"10,000 ft", season:"Oct – May", tags:["winter","spring","autumn"], price:"",
+    line:"Your first Himalayan summit, by Sunday.",
+    text:"Never trekked before? Start here. A shaded trail, one night under the stars, an early climb, and you are home with a story.",
+    feel:["Ideal first trek","A night under the stars","Ridge-top sunrise"],
+    plan:["Drive to Pantwari, trek to camp","Summit early, descend and drive back"]},
+  {type:"backpack", name:"Chopta & Deoria Tal", img:"deoria", days:"2N / 3D", level:"Easy", season:"Year round, snow permitting", price:"",
+    line:"A lake that holds the mountains upside down.",
+    text:"A short forest walk to a mirror-still lake, a meadow camp, and a morning on the Tungnath path.",
+    feel:["Lakeside sunrise","Meadow camp","Tungnath walk"],
+    plan:["Drive from Rishikesh, walk to Deoria Tal","Lake sunrise, on to Chopta","Morning walk, drive back"]},
+  {type:"backpack", name:"Tehri & Kanatal", img:"tehri", days:"2N / 3D", level:"Easy", season:"Year round", price:"",
+    line:"Pine ridges above, turquoise water below.",
+    text:"Wake up on a ridge among the pines, then trade your boots for a boat on Tehri Lake.",
+    feel:["Boating on Tehri Lake","Ridge camping","Forest trails"],
+    plan:["Drive from Rishikesh to Kanatal","Day at Tehri Lake","Forest walk, drive back"]},
+  {type:"backpack", name:"Auli in the snow", img:"auli", days:"4N / 5D", level:"Easy", season:"Dec – Mar", price:"",
+    line:"White slopes, big peaks, hot chai.",
+    text:"Snow days on open slopes with Nanda Devi watching over, and warm evenings in a mountain town.",
+    feel:["Snow play and ski slopes","Nanda Devi views","Mountain-town evenings"],
+    plan:["Drive from Rishikesh to Joshimath area","Up to Auli, first snow","Full day on the slopes","Slow morning, local walk","Drive back to Rishikesh"]}
 ];
 
 const ACTIVITIES = [
-  {name:"Rafting: Brahmpuri", meta:"9 km · Grade I–II", text:"Calm first run, good for families and beginners.", price:""},
-  {name:"Rafting: Shivpuri", meta:"16 km · popular choice", text:"The favourite stretch, with well-known rapids and cliff-jump stop.", price:""},
-  {name:"Rafting: Marine Drive", meta:"24 km · Grade III–IV", text:"A longer, punchier half day for confident groups.", price:""},
-  {name:"Riverside Camping", meta:"Overnight", text:"Tents, bonfire (where permitted), meals and games by the Ganga.", price:""},
-  {name:"Bungee, Giant Swing & Zipline", meta:"Partner operators", text:"We book slots and arrange transfers with licensed operators.", price:""},
-  {name:"Kunjapuri Sunrise Hike", meta:"Half day", text:"Early drive and walk to the temple for a Himalayan sunrise.", price:""},
-  {name:"Waterfall Walks", meta:"2–3 hours", text:"Short guided trails close to Tapovan.", price:""},
-  {name:"Char Dham & Pilgrimage Trips", meta:"Custom", text:"Road itineraries with stays, vehicle and registration guidance.", price:""}
+  {name:"Riverside camping", img:"camp", meta:"Overnight", text:"Tents by the Ganga, a warm dinner, and the river all night."},
+  {name:"Kunjapuri sunrise", img:"sunrise", meta:"Half day", text:"An early drive, a short climb, and first light on the peaks."},
+  {name:"Waterfall walks", img:"waterfall", meta:"2–3 hours", text:"Shady trails near Tapovan that end in cold, clear pools."},
+  {name:"Bungee & zipline", img:"bungee", meta:"With partner operators", text:"One step, a long shout, and a story for life."},
+  {name:"Char Dham journeys", img:"dham", meta:"Made for you", text:"Unhurried pilgrim road trips, with stays and vehicle arranged."}
 ];
 
 const FAQS = [
-  ["Do I need trekking experience?", "No. Easy and Easy–Moderate treks suit fit beginners. Start walking or jogging 3–4 weeks before your trip."],
-  ["When is rafting open?", "Usually mid-September to June. It closes during the monsoon, and dates depend on river levels and government orders."],
-  ["What should I pack?", "Broken-in trekking shoes, layers, a warm jacket, rain shell, cap, gloves, sunscreen, water bottle, ID and personal medicines. We send a trip-specific list on booking."],
-  ["Can you plan a private or corporate trip?", "Yes. Tell us your dates, group size and budget in the planner and we will build an itinerary."],
-  ["What happens in bad weather?", "Safety comes first. Routes may change or trips may be rescheduled. Ask for our written cancellation and refund terms before paying."]
+  ["I've never trekked. Can I come?", "Yes. Start with Nag Tibba, Chopta or Kedarkantha. Walk or jog for 3–4 weeks before you travel."],
+  ["When is rafting open?", "Usually mid-September to June. It closes in the monsoon, and dates depend on river levels and government orders."],
+  ["What should I pack?", "Broken-in trekking shoes, layers, a warm jacket, rain shell, cap, gloves, sunscreen, water bottle, ID and personal medicines."],
+  ["Can I bring my family or team?", "Yes. We plan private trips for families, friends, colleges and companies."],
+  ["What if the weather turns?", "Safety comes first. Routes may change or trips may be rescheduled. Ask for our written cancellation terms before you pay."]
 ];

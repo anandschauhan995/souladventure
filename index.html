@@ -3,116 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soul Adventures | Treks, Rafting & Custom Uttarakhand Trips from Tapovan, Rishikesh</title>
-<meta name="description" content="Guided Himalayan treks, backpacking trips, river rafting, camping and custom Uttarakhand itineraries from Tapovan, Rishikesh.">
+<title>Soul Adventures | Himalayan Treks, Rafting & Journeys from Tapovan, Rishikesh</title>
+<meta name="description" content="Himalayan treks, backpacking trips, river rafting, camping and custom Uttarakhand journeys from Tapovan, Rishikesh.">
+<meta property="og:title" content="Soul Adventures, Tapovan Rishikesh">
+<meta property="og:image" content="images/hero.webp">
+<link rel="preload" as="image" href="images/hero.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="#top">▲ Soul Adventures</a>
-  <button id="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
+<header id="bar">
+  <a class="logo" href="#top">Soul Adventures</a>
+  <button id="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">☰</button>
   <nav id="nav">
-    <a href="#treks">Treks</a><a href="#trips">Backpacking</a><a href="#activities">Rafting & More</a>
-    <a href="#why">Safety</a><a href="#faq">FAQ</a><a class="btn small" href="#plan">Plan my trip</a>
+    <a href="#treks">Treks</a><a href="#day">On the trail</a><a href="#river">Rafting</a>
+    <a href="#trips">Weekends</a><a href="#more">Experiences</a><a href="#talk">Contact</a>
   </nav>
 </header>
 
 <main id="top">
 <section class="hero">
+  <img src="images/hero.webp" alt="Trekkers walking a snowy ridge at sunrise" width="1920" height="1080">
   <div class="hero-copy">
-    <p class="eyebrow">Tapovan · Rishikesh · Uttarakhand</p>
-    <h1>Find your trail in the Himalayas</h1>
-    <p>Guided treks, backpacking trips, Ganga rafting and itineraries built around you.</p>
-    <a class="btn" href="#treks">Explore treks</a>
-    <a class="btn ghost" href="#plan">Get a custom plan</a>
+    <h1>Go where the air gets quiet</h1>
+    <p>Himalayan treks, wild rivers and slow mountain weekends, starting from Tapovan, Rishikesh.</p>
+    <a class="btn" href="#treks">See the treks</a>
   </div>
-  <svg class="mountains" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#5f8f8b" d="M0 220 220 90l150 110L600 40l210 170 190-120 200 130 240-90v200H0Z"/>
-    <path fill="#eef4f2" d="m600 40-55 38 30-6 22 16 24-14 34 9Z"/>
-    <path fill="#2f5d57" d="m0 270 260-110 210 100 250-130 270 140 220-90 230 80v60H0Z"/>
-    <path fill="#faf7f1" d="M0 290c240-45 480 20 720 0s480-45 720-5v35H0Z"/>
-  </svg>
 </section>
 
-<section class="strip">
-  <div><b>Local team</b><span>Based in Tapovan</span></div>
-  <div><b>Small groups</b><span>Personal attention</span></div>
-  <div><b>Custom plans</b><span>Your dates, your pace</span></div>
-  <div><b>One point of contact</b><span>Transport, stays, activities</span></div>
-</section>
-
-<section id="treks">
-  <h2>Himalayan treks</h2>
-  <p class="lead">Filter by season. Distances and conditions vary, so we confirm the current route before you book.</p>
-  <div class="filters" role="group" aria-label="Filter treks by season">
-    <button data-f="all" aria-pressed="true">All</button><button data-f="winter" aria-pressed="false">Winter</button>
-    <button data-f="spring" aria-pressed="false">Spring</button><button data-f="monsoon" aria-pressed="false">Monsoon</button>
-    <button data-f="autumn" aria-pressed="false">Autumn</button>
+<section id="treks" class="pad">
+  <div class="head">
+    <h2>Pick your mountain</h2>
+    <p>Tap a trek to see what it feels like, day by day.</p>
+    <div class="filters" role="group" aria-label="Filter treks by season">
+      <button data-f="all" aria-pressed="true">Any time</button><button data-f="winter" aria-pressed="false">Winter</button>
+      <button data-f="spring" aria-pressed="false">Spring</button><button data-f="monsoon" aria-pressed="false">Monsoon</button>
+      <button data-f="autumn" aria-pressed="false">Autumn</button>
+    </div>
   </div>
-  <div class="grid" id="trekGrid"></div>
+  <div class="tiles" id="trekGrid"></div>
 </section>
 
-<section id="trips" class="alt">
-  <h2>Backpacking trips</h2>
-  <p class="lead">Short escapes from Rishikesh for solo travellers, friends and college groups. *Road access depends on snow and weather.</p>
-  <div class="grid" id="tripGrid"></div>
-</section>
-
-<section id="activities">
-  <h2>Rafting, camping & experiences</h2>
-  <p class="lead">Mix and match into a weekend or add to the end of a trek.</p>
-  <div class="grid four" id="actGrid"></div>
-</section>
-
-<section id="why" class="dark">
-  <h2>How we keep you safe</h2>
-  <div class="grid">
-    <article><h3>Before you go</h3><p>Health declaration, fitness guidance, packing list and a clear briefing on the route and weather.</p></article>
-    <article><h3>On the trail</h3><p>Guides with first-aid kit and pulse oximeter, sensible acclimatisation and a turn-back rule when conditions change.</p></article>
-    <article><h3>On the river</h3><p>Life jackets, helmets, a trained river guide and a safety briefing before every launch.</p></article>
+<section id="day" class="day">
+  <div class="day-head"><h2>A day on the trail</h2></div>
+  <div class="frames">
+    <figure><img loading="lazy" src="images/sunrise.webp" alt="First light over Himalayan peaks" width="1200" height="900">
+      <figcaption><b>5:30 am</b>Someone hands you hot chai. The peaks catch fire, one after another.</figcaption></figure>
+    <figure><img loading="lazy" src="images/nagtibba.webp" alt="Forest trail in morning light" width="1200" height="900">
+      <figcaption><b>10 am</b>Boots on pine needles. Your phone lost signal an hour ago and you haven't noticed.</figcaption></figure>
+    <figure><img loading="lazy" src="images/kuari.webp" alt="High meadow facing snow peaks" width="1200" height="900">
+      <figcaption><b>2 pm</b>Lunch on the grass, with a view no restaurant can sell you.</figcaption></figure>
+    <figure><img loading="lazy" src="images/kedarkantha.webp" alt="Glowing tents in the snow at dusk" width="1200" height="900">
+      <figcaption><b>8 pm</b>Warm dal, tired legs, and more stars than you remember there being.</figcaption></figure>
   </div>
-  <p class="note">Leave no trace: we carry our waste back and respect local villages and temples.</p>
 </section>
 
-<section id="how">
-  <h2>How booking works</h2>
-  <ol class="steps">
-    <li><b>Tell us</b> your dates, group and interests.</li>
-    <li><b>Get a plan</b> with itinerary, inclusions and price.</li>
-    <li><b>Confirm</b> after reading the cancellation terms.</li>
-    <li><b>Meet us</b> in Tapovan and head out.</li>
-  </ol>
+<section id="river" class="river">
+  <img loading="lazy" src="images/rafting.webp" alt="Raft crew paddling through white water" width="1920" height="1080">
+  <div class="river-copy">
+    <h2>Then let the Ganga wake you up</h2>
+    <p>Cold spray, loud rapids, and ten seconds of silence after each one. Pick your stretch.</p>
+    <dl>
+      <div><dt>Brahmpuri</dt><dd>9 km. Gentle, good for families and first-timers.</dd></div>
+      <div><dt>Shivpuri</dt><dd>16 km. The favourite, with the famous rapids.</dd></div>
+      <div><dt>Marine Drive</dt><dd>24 km. Longer and wilder, for confident groups.</dd></div>
+    </dl>
+    <p class="fine">Life jackets, helmets and a safety briefing before every launch. Closed in the monsoon.</p>
+  </div>
 </section>
 
-<section id="plan" class="alt">
-  <h2>Plan your custom Uttarakhand trip</h2>
-  <form id="planForm">
-    <label>Name<input name="name" required></label>
-    <label>Phone<input name="phone" type="tel" required></label>
-    <label>Start date<input name="date" type="date"></label>
-    <label>Travellers<input name="people" type="number" min="1" value="2"></label>
-    <label class="wide">I'm interested in
-      <select name="interest" id="interest"><option>Custom itinerary</option></select></label>
-    <label class="wide">Anything else?<textarea name="notes" rows="3" placeholder="Budget, pickup city, fitness level…"></textarea></label>
-    <button class="btn wide" type="submit">Send enquiry</button>
-    <p class="wide" id="formMsg" role="status"></p>
-  </form>
+<section id="trips" class="pad">
+  <div class="head"><h2>Only have a weekend?</h2><p>Easy backpacking trips for friends, solo travellers and college groups.</p></div>
+  <div class="tiles three" id="tripGrid"></div>
 </section>
 
-<section id="faq">
-  <h2>Questions</h2>
+<section id="more" class="pad alt">
+  <div class="head"><h2>Around Rishikesh</h2><p>Add one before or after your trek, or string a few together.</p></div>
+  <div class="mosaic" id="actGrid"></div>
+</section>
+
+<section class="pad care">
+  <h2>We look after you</h2>
+  <p>We talk through your health and fitness before you go. Guides carry a first-aid kit and a pulse oximeter, we climb at a sensible pace, and we turn back when the mountain says so. Our waste comes back down with us.</p>
+</section>
+
+<section id="faq" class="pad narrow">
+  <h2>Good to know</h2>
   <div id="faqList"></div>
+</section>
+
+<section id="talk" class="talk">
+  <img loading="lazy" src="images/camp.webp" alt="Riverside camp at night" width="1200" height="900">
+  <div>
+    <h2>Tell us where your head is at</h2>
+    <p>Three days or ten, snow or river, alone or with twenty friends. We'll shape the trip around it.</p>
+    <form id="planForm">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>When<input name="date" type="month"></label>
+      <label class="wide">What are you dreaming of?
+        <select name="interest" id="interest"><option>Not sure yet, suggest something</option></select></label>
+      <button class="btn wide" type="submit">Chat on WhatsApp</button>
+      <p class="wide" id="formMsg" role="status"></p>
+    </form>
+  </div>
 </section>
 </main>
 
 <footer>
-  <div><b>▲ Soul Adventures</b><p id="addr"></p></div>
+  <div><b class="logo">Soul Adventures</b><p id="addr"></p></div>
   <div id="contact"></div>
-  <p class="copy">© <span id="year"></span> Soul Adventures</p>
+  <p class="copy">© <span id="year"></span> Soul Adventures. Pictures are AI-made illustrations of the kind of places we visit, not photos of the exact locations.</p>
 </footer>
-<a id="wa" class="wa" hidden target="_blank" rel="noopener">WhatsApp us</a>
+
+<dialog id="story" aria-labelledby="sName">
+  <button id="close" aria-label="Close">✕</button>
+  <div id="storyBody"></div>
+</dialog>
 <script src="data.js"></script>
 <script src="script.js"></script>
 </body>

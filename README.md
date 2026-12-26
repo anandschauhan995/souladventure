@@ -10,9 +10,15 @@ Open `index.html`, or host the folder on GitHub Pages, Netlify or similar.
 4. Confirm the claims (small groups, first-aid kit, oximeter, briefings, waste carry-back) match what your team really does.
 5. Publish written cancellation, refund, privacy and liability terms.
 
+6. Check the day-by-day plans in `data.js`; they are typical outlines, not your confirmed itineraries.
+
+## Pictures
+Everything in `images/` is AI-made and the footer says so. Replace each with your own photo under the
+same file name (`.webp`), then update the footer line in `index.html`.
+
 ## Worth adding next
-- Your own photos and short videos (the hero uses drawn artwork).
-- A page per trek: day-by-day plan, inclusions, exclusions, packing list, difficulty.
+- Your own photos and short videos.
+- Inclusions, exclusions and a packing list for each trek.
 - Fixed departure dates with seats left.
 - Real guest reviews and a Google Business Profile with map.
 - Guide profiles and certifications.
