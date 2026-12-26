@@ -1,7 +1,7 @@
 // ===== EDIT THIS FILE to update business details, trips and prices =====
 const BUSINESS = {
-  whatsapp: "",   // digits with country code, e.g. "91XXXXXXXXXX"
-  phone: "",      // e.g. "+91 XXXXX XXXXX"
+  whatsapp: "910000000000",   // DEMO number: replace with yours (digits with country code)
+  phone: "+91 00000 00000",   // DEMO number: replace with yours
   email: "",      // business email
   address: "Tapovan, Rishikesh, Uttarakhand",
   instagram: "",  // full profile URL
